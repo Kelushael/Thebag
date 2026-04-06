@@ -13,7 +13,7 @@ struct RootView: View {
     @State private var showModelPicker = false
     @State private var showSettings = false
 
-    enum Tab { case chat, models, settings }
+    enum Tab { case chat, models, settings, okComputer }
 
     var body: some View {
         Group {
@@ -86,6 +86,17 @@ struct RootView: View {
                 Label("Settings", systemImage: selectedTab == .settings ? "gearshape.fill" : "gearshape")
             }
             .tag(Tab.settings)
+
+            // ═══════════════════════════════════════════════════════════════════════
+            // OK COMPUTER TAB — GRAFTED ONTO SWIFTBUDDY
+            // ═══════════════════════════════════════════════════════════════════════
+            NavigationStack {
+                OKComputerView()
+            }
+            .tabItem {
+                Label("OK Computer", systemImage: selectedTab == .okComputer ? "desktopcomputer" : "desktopcomputer")
+            }
+            .tag(Tab.okComputer)
         }
         .tint(SwiftBuddyTheme.accent)
         // Navigate to Models tab when a model load is requested from chat

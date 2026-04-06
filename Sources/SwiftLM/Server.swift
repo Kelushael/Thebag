@@ -511,7 +511,12 @@ struct MLXServer: AsyncParsableCommand {
             router.add(middleware: ApiKeyMiddleware(apiKey: key))
         }
 
-        // Health (enhanced v3 with memory + stats + partition plan)
+        // ═══════════════════════════════════════════════════════════════════════
+        // OK COMPUTER ROUTES — GRAFTED ONTO SWIFTLM
+        // ═══════════════════════════════════════════════════════════════════════
+        OKComputerRoutes.register(with: router)
+        
+        // ── Health (enhanced v3 with memory + stats + partition plan)
         let isSSDStream = self.streamExperts  // capture before escaping closure
         router.get("/health") { _, _ -> Response in
             let activeMemMB = Memory.activeMemory / (1024 * 1024)
